@@ -1,9 +1,17 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NGX_EDITORJS_OPTIONS } from '@tmdjr/ngx-editor-js2';
 
 import { routes } from './app.routes';
+import { AuthService } from './auth/auth.service';
+import { authInterceptor } from './auth/auth.interceptor';
 import {
   ListBlockComponent,
   QuoteBlockComponent,
@@ -16,6 +24,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideAnimationsAsync(),
+    provideHttpClient(withInterceptors([authInterceptor])),
+    provideAppInitializer(() => inject(AuthService).restoreSession()),
     {
       provide: NGX_EDITORJS_OPTIONS,
       useValue: {
@@ -43,5 +53,5 @@ export const appConfig: ApplicationConfig = {
         ],
       },
     },
-  ]
+  ],
 };
