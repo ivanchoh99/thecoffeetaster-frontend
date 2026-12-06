@@ -1,0 +1,43 @@
+<main class="auth-page">
+  <mat-card class="auth-card" appearance="outlined">
+    <p class="auth-eyebrow">The Coffee Taster</p>
+    <h1>Iniciar sesión</h1>
+    <p class="auth-subtitle">Entra para guardar y compartir tus catas.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <mat-error>Introduce un email válido.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <mat-error>La contraseña es obligatoria.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (error()) {
+        <p class="auth-error" role="alert">{{ error() }}</p>
+      }
+
+      <button mat-flat-button type="submit" [disabled]="form.invalid || loading()">
+        {{ loading() ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="auth-links">
+      <a routerLink="/register">Crear cuenta</a>
+      <a routerLink="/password-recovery">¿Olvidaste tu contraseña?</a>
+    </p>
+  </mat-card>
+</main>

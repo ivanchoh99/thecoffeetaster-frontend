@@ -2,40 +2,48 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 
+import { authGuard } from './auth/auth.guard';
+
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./page/home/home').then(m => m.Home),
+    loadComponent: () => import('./page/home/home').then((m) => m.Home),
   },
   {
-    // Ruta de autenticación: solo para invitados (RN-19).
+    path: 'preview',
+    canActivate: [authGuard],
+    loadComponent: () => import('./page/preview/preview').then((m) => m.Preview),
+  },
+  {
     path: 'login',
-    canActivate: [guestGuard],
-    loadComponent: () => import('./page/login/login').then(m => m.Login),
+    loadComponent: () =>
+      import('./auth/pages/login/login-page.component').then((m) => m.LoginPageComponent),
   },
   {
-    // Rutas protegidas: se declaran antes que `/blog/:slug` (RN-22).
-    path: 'blog/editar',
-    canActivate: [authGuard],
-    loadComponent: () => import('./page/blog/blog-editor').then(m => m.BlogEditor),
+    path: 'register',
+    loadComponent: () =>
+      import('./auth/pages/register/register-page.component').then((m) => m.RegisterPageComponent),
   },
   {
-    path: 'blog/editar/:id',
-    canActivate: [authGuard],
-    loadComponent: () => import('./page/blog/blog-editor').then(m => m.BlogEditor),
+    path: 'password-recovery',
+    loadComponent: () =>
+      import('./auth/pages/password-recovery/password-recovery-page.component').then(
+        (m) => m.PasswordRecoveryPageComponent,
+      ),
   },
   {
-    path: 'blog/preview/:id',
-    canActivate: [authGuard],
-    loadComponent: () => import('./page/blog/blog-preview').then(m => m.BlogPreview),
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./auth/pages/password-reset/password-reset-page.component').then(
+        (m) => m.PasswordResetPageComponent,
+      ),
   },
   {
-    path: 'blog',
-    loadComponent: () => import('./page/blog/blog-index').then(m => m.BlogIndex),
-  },
-  {
-    path: 'blog/:slug',
-    loadComponent: () => import('./page/blog-post/blog-post').then(m => m.BlogPost),
+    path: '403',
+    loadComponent: () =>
+      import('./auth/pages/forbidden/forbidden-page.component').then(
+        (m) => m.ForbiddenPageComponent,
+      ),
   },
   {
     path: '**',

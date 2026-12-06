@@ -1,0 +1,61 @@
+<main class="auth-page">
+  <mat-card class="auth-card" appearance="outlined">
+    <p class="auth-eyebrow">The Coffee Taster</p>
+    <h1>Crear cuenta</h1>
+    <p class="auth-subtitle">Registra tus catas y compártelas con la comunidad.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <mat-error>Introduce un email válido.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <mat-error>Mínimo 8 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Repite la contraseña</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="passwordConfirm"
+          autocomplete="new-password"
+        />
+        @if (form.hasError('mismatch') && form.controls.passwordConfirm.touched) {
+          <mat-error>Las contraseñas no coinciden.</mat-error>
+        }
+      </mat-form-field>
+
+      <p class="auth-subtitle">
+        Debe incluir al menos una mayúscula, una minúscula, un número y un carácter
+        especial (@$!%*?&amp;).
+      </p>
+
+      @if (error()) {
+        <p class="auth-error" role="alert">{{ error() }}</p>
+      }
+
+      <button mat-flat-button type="submit" [disabled]="form.invalid || loading()">
+        {{ loading() ? 'Creando cuenta…' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="auth-links">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </mat-card>
+</main>
