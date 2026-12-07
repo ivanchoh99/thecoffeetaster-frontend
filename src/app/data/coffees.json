@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06T00:00:00Z",
+  "coffees": [
+    {
+      "farm": "Finca X",
+      "variety": "Bourbon Rosado",
+      "type": "bourbon-rosado",
+      "process": "lavado",
+      "roastDate": "2026-12-06",
+      "roastLevel": "medio",
+      "origin": {
+        "country": "Colombia",
+        "region": "Huila",
+        "farm": "Finca X",
+        "altitudeMasl": 1700,
+        "coordinates": {
+          "lat": 2.0112,
+          "lng": -75.5833
+        }
+      },
+      "tastingNotes": [
+        "durazno",
+        "panela",
+        "naranja"
+      ],
+      "score": 87.5,
+      "priceCop": 42000,
+      "packageSizeGr": 250,
+      "image": "/assets/coffees/finca-x.jpg"
+    }
+  ]
+}

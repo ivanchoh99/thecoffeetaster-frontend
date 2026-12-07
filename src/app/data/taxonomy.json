@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "coffeeTypes": {
+    "bourbon-rosado": {
+      "label": "Bourbon Rosado"
+    }
+  },
+  "methods": {
+    "frenchPress": {
+      "label": "Prensa Francesa"
+    },
+    "moka": {
+      "label": "Moka"
+    },
+    "pot": {
+      "label": "Olleta"
+    }
+  },
+  "processes": {
+    "lavado": {
+      "label": "Lavado"
+    }
+  },
+  "roastLevels": {
+    "medio": {
+      "label": "Medio"
+    }
+  }
+}
