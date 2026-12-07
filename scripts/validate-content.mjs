@@ -694,13 +694,10 @@ export async function validateContent() {
 
   if (coffeeSlugs && recipesByCoffee && coffeesDb) {
     coffeesDb.coffees.forEach((coffee, index) => {
-      if (
-        isObject(coffee) &&
-        isString(coffee.slug) &&
-        !recipesByCoffee.has(coffee.slug)
-      ) {
+      const slug = isObject(coffee) ? getCoffeeSlug(coffee) : '';
+      if (slug && !recipesByCoffee.has(slug)) {
         warnings.push(
-          `coffees[${index}].slug: "${coffee.slug}" no tiene recetas en recipes.json`,
+          `coffees[${index}].slug: "${slug}" no tiene recetas en recipes.json`,
         );
       }
     });
