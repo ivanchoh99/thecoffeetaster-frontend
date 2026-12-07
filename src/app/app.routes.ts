@@ -1,49 +1,35 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/guards/auth.guard';
-import { guestGuard } from './core/guards/guest.guard';
 
-import { authGuard } from './auth/auth.guard';
+import { coffeeTitleResolver } from './page/coffee-detail/coffee-detail.resolver';
+import { postHtmlResolver, postTitleResolver } from './page/blog-post/blog-post.resolver';
 
 export const routes: Routes = [
   {
     path: '',
+    title: 'TheCoffeeTaster — Café de especialidad, recetas y bitácora',
     loadComponent: () => import('./page/home/home').then((m) => m.Home),
   },
   {
-    path: 'preview',
-    canActivate: [authGuard],
-    loadComponent: () => import('./page/preview/preview').then((m) => m.Preview),
+    path: 'cafes',
+    title: 'Cafés probados — TheCoffeeTaster',
+    loadComponent: () => import('./page/coffees/coffee-list').then((m) => m.CoffeeList),
   },
   {
-    path: 'login',
+    path: 'cafes/:slug',
+    title: coffeeTitleResolver,
     loadComponent: () =>
-      import('./auth/pages/login/login-page.component').then((m) => m.LoginPageComponent),
+      import('./page/coffee-detail/coffee-detail').then((m) => m.CoffeeDetail),
   },
   {
-    path: 'register',
-    loadComponent: () =>
-      import('./auth/pages/register/register-page.component').then((m) => m.RegisterPageComponent),
+    path: 'blog',
+    title: 'Blog — TheCoffeeTaster',
+    loadComponent: () => import('./page/blog/blog-index').then((m) => m.BlogIndex),
   },
   {
-    path: 'password-recovery',
-    loadComponent: () =>
-      import('./auth/pages/password-recovery/password-recovery-page.component').then(
-        (m) => m.PasswordRecoveryPageComponent,
-      ),
-  },
-  {
-    path: 'reset-password',
-    loadComponent: () =>
-      import('./auth/pages/password-reset/password-reset-page.component').then(
-        (m) => m.PasswordResetPageComponent,
-      ),
-  },
-  {
-    path: '403',
-    loadComponent: () =>
-      import('./auth/pages/forbidden/forbidden-page.component').then(
-        (m) => m.ForbiddenPageComponent,
-      ),
+    path: 'blog/:slug',
+    title: postTitleResolver,
+    resolve: { postHtml: postHtmlResolver },
+    loadComponent: () => import('./page/blog-post/blog-post').then((m) => m.BlogPost),
   },
   {
     path: '**',

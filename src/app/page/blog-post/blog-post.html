@@ -1,86 +1,44 @@
-<app-header></app-header>
-<main class="post-page">
-  <article class="post">
-    <header class="post-hero">
-      <p class="category">{{ post.category }}</p>
-      <h1>{{ post.title }}</h1>
-      <p class="subtitle">{{ post.subtitle }}</p>
-      <div class="meta" aria-label="Metadatos del artículo">
-        <span>{{ post.date }}</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span>{{ post.author }}</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span>{{ post.readTime }}</span>
-      </div>
-    </header>
+<app-header />
 
-    <div class="cover" aria-hidden="true">
-      <span class="cover-emoji">{{ post.cover }}</span>
-    </div>
+<main class="page">
+  @if (post(); as p) {
+    <a class="back" routerLink="/blog">← Volver al blog</a>
 
-    <div class="body">
-      @for (paragraph of post.intro; track paragraph) {
-        <p class="intro">{{ paragraph }}</p>
+    <article class="post">
+      <header class="head">
+        <p class="eyebrow">{{ p.tags.join(' · ') }}</p>
+        <h1>{{ p.title }}</h1>
+        <p class="summary">{{ p.summary }}</p>
+        <p class="meta">
+          <time [attr.datetime]="p.date">{{ p.date }}</time>
+          · {{ p.readTime }}
+        </p>
+      </header>
+
+      <div class="prose" [innerHTML]="postHtml() ?? ''"></div>
+
+      @if (related().length) {
+        <aside class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Cafés de este artículo</h2>
+          <ul>
+            @for (coffee of related(); track coffee.id) {
+              <li>
+                <a [routerLink]="['/cafes', coffee.slug]">{{ content.coffeeName(coffee) }}</a>
+                <span>
+                  {{ content.coffeeTypeLabel(coffee.type) }} ·
+                  {{ coffee.variety }} · {{ content.processLabel(coffee.process) }}
+                </span>
+              </li>
+            }
+          </ul>
+        </aside>
       }
-
-      @for (section of post.sections; track section.heading) {
-        <section class="section">
-          <h2>{{ section.heading }}</h2>
-
-          @for (paragraph of section.paragraphs; track paragraph) {
-            <p>{{ paragraph }}</p>
-          }
-
-          @if (section.list) {
-            <h3>{{ section.list.label }}</h3>
-            <ul>
-              @for (item of section.list.items; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
-          }
-
-          @if (section.quote) {
-            <blockquote>{{ section.quote }}</blockquote>
-          }
-
-          @if (section.table) {
-            <figure class="table-wrap">
-              <figcaption>{{ section.table.caption }}</figcaption>
-              <table>
-                <thead>
-                  <tr>
-                    @for (column of section.table.columns; track column) {
-                      <th scope="col">{{ column }}</th>
-                    }
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (row of section.table.rows; track row) {
-                    <tr>
-                      @for (cell of row; track cell) {
-                        <td>{{ cell }}</td>
-                      }
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </figure>
-          }
-        </section>
-      }
-
-      <p class="closing">{{ post.closing }}</p>
-
-      <ul class="tags" aria-label="Etiquetas">
-        @for (tag of post.tags; track tag) {
-          <li><span class="tag">{{ tag }}</span></li>
-        }
-      </ul>
+    </article>
+  } @else {
+    <div class="not-found">
+      <h1>Artículo no encontrado</h1>
+      <p>El artículo que buscas no existe en el manifiesto local.</p>
+      <a class="back" routerLink="/blog">← Volver al blog</a>
     </div>
-
-    <nav class="post-nav" aria-label="Volver al inicio">
-      <a class="back" href="/">← Volver al inicio</a>
-    </nav>
-  </article>
+  }
 </main>

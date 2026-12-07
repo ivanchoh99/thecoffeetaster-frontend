@@ -22,6 +22,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -31,10 +32,10 @@
               }
             ],
             "styles": [
-              "node_modules/grapesjs/dist/css/grapes.min.css",
               "src/styles.scss"
             ],
-            "outputPath": "dist/cloudflare"
+            "outputPath": "dist/cloudflare",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {
@@ -62,9 +63,6 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": {
-            "proxyConfig": "proxy.conf.json"
-          },
           "configurations": {
             "production": {
               "buildTarget": "thecoffetaster-frontend:build:production"
