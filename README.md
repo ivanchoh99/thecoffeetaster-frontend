@@ -118,6 +118,7 @@ El build usa `outputMode: "static"` y prerenderiza las rutas declaradas en
 - `/`
 - `/cafes`
 - `/blog`
+- `/apoya`
 - `/cafes/:slug` (un HTML por cada café del JSON)
 - `/blog/:slug` (un HTML por cada artículo con `.md`)
 
@@ -132,6 +133,29 @@ directorio como *build output directory*.
 - `src/app/data/post-bodies.generated.ts`: mapa `slug → Markdown` usado solo
   durante el prerender para incluir el artículo completo en el HTML estático.
   Se regenera con `pnpm run generate:content` (o antes de `start`/`build`).
+
+## Apoyo al proyecto (donaciones)
+
+La página `/apoya` permite recibir aportes voluntarios sin backend. Toda la
+configuración vive en `src/app/data/support.ts`:
+
+```ts
+export const SUPPORT: SupportConfig = {
+  kofiUrl: 'https://ko-fi.com/TU_USUARIO',
+  breBQr: 'bre-b-qr.svg',
+  breBKey: '+57 300 000 0000',
+  breBHolder: 'Iván Carvajal',
+};
+```
+
+- **Ko-fi:** reemplaza `TU_USUARIO` por tu perfil real.
+- **Bre-B:** sustituye `public/bre-b-qr.svg` por tu QR real (mismo nombre, o
+  actualiza `breBQr` con la nueva ruta dentro de `public/`). También ajusta la
+  llave y el titular.
+
+Son enlaces e imágenes estáticas: no se manejan datos de pago en el sitio ni se
+necesitan claves privadas. La página se enlaza desde el menú principal y se
+prerenderiza como el resto de rutas.
 
 ## Code scaffolding
 
