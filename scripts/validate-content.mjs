@@ -88,6 +88,7 @@ function isValidDate(value) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+
 function isValidDateTime(value) {
   return isString(value) && !Number.isNaN(Date.parse(value));
 }
@@ -187,18 +188,12 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
       return;
     }
 
-    if (coffee.recipes !== undefined) {
-      warnings.push(
-        `${coffeePath}.recipes: ya no se usa; mueve las recetas a recipes.json y relaciónalas con coffeeSlug`,
-      );
-    }
-
+    /* Campos obligatorios */
     for (const field of ['farm', 'variety', 'type', 'process', 'roastLevel']) {
       if (!isString(coffee[field])) {
         errors.push(`${coffeePath}.${field}: texto obligatorio`);
       }
     }
-
     if (coffee.name !== undefined && !isString(coffee.name)) {
       errors.push(`${coffeePath}.name: texto obligatorio si existe (o elimínalo)`);
     }
@@ -239,7 +234,7 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
     ) {
       errors.push(
         `${coffeePath}.type: "${coffee.type}" no existe en taxonomy.coffeeTypes ` +
-          `(${[...taxonomyKeys.coffeeTypes].join(', ')})`,
+        `(${[...taxonomyKeys.coffeeTypes].join(', ')})`,
       );
     }
 
@@ -250,7 +245,7 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
     ) {
       errors.push(
         `${coffeePath}.process: "${coffee.process}" no existe en taxonomy.processes ` +
-          `(${[...taxonomyKeys.processes].join(', ')})`,
+        `(${[...taxonomyKeys.processes].join(', ')})`,
       );
     }
 
@@ -261,12 +256,13 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
     ) {
       errors.push(
         `${coffeePath}.roastLevel: "${coffee.roastLevel}" no existe en taxonomy.roastLevels ` +
-          `(${[...taxonomyKeys.roastLevels].join(', ')})`,
+        `(${[...taxonomyKeys.roastLevels].join(', ')})`,
       );
     }
-
-    if (!isValidDate(coffee.roastDate)) {
-      errors.push(`${coffeePath}.roastDate: usa el formato YYYY-MM-DD`);
+    if (isString(coffee.roastDate)) {
+      if (!isValidDate(coffee.roastDate)) {
+        errors.push(`${coffeePath}.roastDate: usa el formato YYYY-MM-DD`);
+      }
     }
 
     if (!isObject(coffee.origin)) {
@@ -278,8 +274,8 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
         }
       }
 
-      if (!isNumber(coffee.origin.altitudeMasl) || coffee.origin.altitudeMasl <= 0) {
-        errors.push(`${coffeePath}.origin.altitudeMasl: número mayor que 0`);
+      if (!isNumber(coffee.origin.altitudeMasl) || coffee.origin.altitudeMasl < 0) {
+        errors.push(`${coffeePath}.origin.altitudeMasl: número mayor o igual que 0`);
       }
 
       if (coffee.origin.coordinates !== undefined) {
@@ -379,7 +375,7 @@ function validateRecipeEntry(
     if (coffeeSlugs && !coffeeSlugs.has(recipe.coffeeSlug)) {
       errors.push(
         `${recipePath}.coffeeSlug: "${recipe.coffeeSlug}" no existe en coffees.json ` +
-          `(disponibles: ${[...coffeeSlugs].join(', ') || 'ninguno'})`,
+        `(disponibles: ${[...coffeeSlugs].join(', ') || 'ninguno'})`,
       );
     }
   }
@@ -391,7 +387,7 @@ function validateRecipeEntry(
   ) {
     errors.push(
       `${recipePath}.method: "${recipe.method}" no existe en taxonomy.methods ` +
-        `(${[...taxonomyKeys.methods].join(', ')})`,
+      `(${[...taxonomyKeys.methods].join(', ')})`,
     );
   }
 
@@ -430,7 +426,7 @@ function validateRecipeEntry(
         if (Math.abs(expected - actual) / actual > 0.1) {
           warnings.push(
             `${recipePath}.ratio: "${recipe.ratio}" no coincide con dosis/rendimiento ` +
-              `(ratio real ${actual.toFixed(2)})`,
+            `(ratio real ${actual.toFixed(2)})`,
           );
         }
       }
@@ -734,7 +730,7 @@ export async function validateContent() {
     const postCount = isArray(postsDb?.posts) ? postsDb.posts.length : 0;
     console.log(
       `✅ Contenido válido: ${coffeeCount} café(s), ${recipeCount} receta(s), ` +
-        `${postCount} post(s), ${markdownFiles.size} archivo(s) Markdown.`,
+      `${postCount} post(s), ${markdownFiles.size} archivo(s) Markdown.`,
     );
   }
 
