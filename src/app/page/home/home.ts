@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { Navbar } from '../../components/navbar/navbar';
+import { RouterLink } from '@angular/router';
 import { Header } from '../../components/header/header';
 
 interface Pillar {
@@ -18,7 +17,7 @@ interface Goal {
 
 @Component({
   selector: 'app-home',
-  imports: [MatButtonModule, MatCardModule, Header],
+  imports: [MatCardModule, Header, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

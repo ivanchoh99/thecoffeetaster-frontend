@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06T00:00:00Z",
+  "coffees": [
+    {
+      "farm": "Mazalcafé",
+      "variety": "Bourbon Rosado",
+      "type": "bourbon-rosado",
+      "process": "lavado",
+      "roastDate": "",
+      "roastLevel": "medio",
+      "origin": {
+        "country": "Colombia",
+        "region": "Huila",
+        "farm": "Mazalcafé",
+        "altitudeMasl": 0,
+        "coordinates": {
+          "lat": 0,
+          "lng": 0
+        }
+      },
+      "tastingNotes": [],
+      "priceCop": 66000,
+      "packageSizeGr": 500
+    }
+  ]
+}

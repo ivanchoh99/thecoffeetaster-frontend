@@ -1,76 +1,151 @@
-# ThecoffetasterFrontend
+# TheCoffeeTaster — frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Sitio estático de Angular 21 (Standalone + Signals) para un blog y recetario
+personal de café de especialidad. **No requiere backend ni base de datos**: el
+contenido vive en JSON y Markdown dentro del repositorio y se publica con
+`git push`.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Autenticación (login)
-
-La feature de login usa una API de autenticación que aún no tiene backend.
-Para desarrollar en local hay un **mock de API** incluido en el repositorio:
+## Desarrollo
 
 ```bash
-pnpm mock:api     # terminal 1 → http://127.0.0.1:3000
-pnpm start        # terminal 2 → http://localhost:4200
+pnpm start
 ```
 
-El proxy de desarrollo (`proxy.conf.json`) reenvía las peticiones `/api/*` del
-servidor de Angular al mock, de modo que la app usa las mismas rutas relativas
-que en producción.
+El script regenera los artefactos derivados del contenido y luego levanta el
+servidor de desarrollo en `http://localhost:4200/`.
 
-Usuarios seed del mock:
+## Arquitectura de contenido
 
-| Email | Contraseña |
-| :--- | :--- |
-| `autor@thecoffeetaster.com` | `Cafe#Segur0!2026` |
-| `editor@thecoffeetaster.com` | `Prensa#Cafe2026!` |
+| Tipo | Ubicación | Uso |
+| :--- | :--- | :--- |
+| Taxonomía | `src/app/data/taxonomy.json` | **Única fuente de verdad** de tipos de café, métodos, procesos y niveles de tueste. |
+| Cafés | `src/app/data/coffees.json` | Datos del café (origen, variedad, tipo, proceso, tueste, notas). Sin recetas anidadas. |
+| Recetas | `src/app/data/recipes.json` | Recetas independientes; cada una referencia un único café con `coffeeSlug`. |
+| Manifiesto del blog | `src/app/data/posts.json` | Metadatos ligeros de los artículos y relación con cafés por `slug`. |
+| Artículos | `public/posts/*.md` | Contenido narrativo en Markdown, cargado bajo demanda. |
 
-Detalle del contrato y de las reglas replicadas en
-[`mock-server/README.md`](mock-server/README.md).
+Los tipos TypeScript (`CoffeeType`, `BrewMethod`, `CoffeeProcess`,
+`RoastLevel`), las etiquetas de la UI y las opciones de los filtros se derivan de
+`taxonomy.json`. Para agregar o renombrar un tipo, método, proceso o tueste,
+edita **solo ese archivo**:
 
-La especificación completa de la feature está en
-[`.context/features/login/`](.context/features/login/).
+```json
+"coffeeTypes": {
+  "arabica": { "label": "Arábica" },
+  "robusta": { "label": "Robusta" },
+  "liberica": { "label": "Libérica" }
+},
+"methods": {
+  "v60": { "label": "Hario V60" },
+  "olleta": { "label": "Olleta" }
+}
+```
+
+No guardes `processLabel` ni `methodLabel` dentro de `coffees.json`: esas
+etiquetas se resuelven siempre desde la taxonomía. El campo `type` de cada café
+guarda la clave (`arabica`, `robusta`…), no la etiqueta visible.
+
+Las recetas ya no viven dentro del café. Van en `recipes.json` y se relacionan
+con un único café mediante `coffeeSlug`:
+
+```json
+{
+  "coffeeSlug": "finca-el-vergel-pink-bourbon-huila",
+  "name": "Prensa Francesa 4:00",
+  "method": "frenchPress"
+}
+```
+
+Los cafés pueden omitir `id` y `slug`: se generan desde `farm + variety`.
+Las recetas pueden omitir `id`: se genera desde `coffeeSlug + name`.
+Si los escribes manualmente, se respetan.
+
+El `ContentService` importa los JSON en tiempo de compilación (sin peticiones
+HTTP para metadatos) y expone señales computadas para filtrar cafés. El
+Markdown se sirve como asset estático y se transforma a HTML con `marked` y
+`DomSanitizer`.
+
+### Editar contenido a mano y validar
+
+Plantillas listas para copiar: [`docs/PLANTILLAS.md`](docs/PLANTILLAS.md).
+
+Edita directamente `coffees.json`, `recipes.json`, `posts.json`,
+`taxonomy.json` y los archivos de `public/posts/`. Antes de generar el sitio,
+ejecuta:
+
+```bash
+pnpm validate:content
+```
+
+El validador comprueba, entre otras cosas:
+
+- Que `type`, `process`, `method` y `roastLevel` existan en `taxonomy.json`.
+- Slugs e IDs únicos, manuales o generados, con formato válido.
+- Fechas, números, ratios y pasos de las recetas.
+- Que cada receta tenga su `coffeeSlug` y que ese café exista.
+- Que `relatedCoffeeSlugs` apunte a cafés existentes.
+- Que cada post de `posts.json` tenga su `.md` en `public/posts/`.
+- Markdown huérfanos (como advertencia).
+
+El campo `name` de un café es opcional: si no lo incluyes, la UI muestra
+`farm — variety`. Si lo incluyes, se respeta como nombre personalizado.
+
+Si todo está bien, regenera los artefactos de prerender:
+
+```bash
+pnpm generate:content
+```
+
+`pnpm start` y `pnpm build` ya ejecutan la validación automáticamente antes de
+generar. Si hay errores, el build se detiene y muestra la ruta exacta del
+problema. Después solo queda:
+
+```bash
+git add .
+git commit -m "feat(content): nuevo café/artículo"
+git push
+```
+
+## Build y prerenderización (SSG)
+
+```bash
+pnpm build
+```
+
+El build usa `outputMode: "static"` y prerenderiza las rutas declaradas en
+`src/app/app.routes.server.ts`:
+
+- `/`
+- `/cafes`
+- `/blog`
+- `/cafes/:slug` (un HTML por cada café del JSON)
+- `/blog/:slug` (un HTML por cada artículo con `.md`)
+
+Los parámetros dinámicos se leen de los JSON en build, así que un café o post
+nuevo se prerenderiza automáticamente en la siguiente compilación.
+
+Salida: `dist/cloudflare/browser/`. Para Cloudflare Pages, configura ese
+directorio como *build output directory*.
+
+### Artefactos generados
+
+- `src/app/data/post-bodies.generated.ts`: mapa `slug → Markdown` usado solo
+  durante el prerender para incluir el artículo completo en el HTML estático.
+  Se regenera con `pnpm run generate:content` (o antes de `start`/`build`).
 
 ## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
 ```bash
 ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
 ng generate --help
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
 ## Documentación de estilo
 
-La guía de estilo, trazabilidad y replicabilidad visual del proyecto está en:
+La guía de estilo, trazabilidad y replicabilidad visual del proyecto está en
+[`docs/GUIA-ESTILO.md`](docs/GUIA-ESTILO.md).
 
-- [`docs/GUIA-ESTILO.md`](docs/GUIA-ESTILO.md)
+## Recursos
 
-Incluye paleta, tipografía, layout, patrones de componentes, matriz de trazabilidad, checklist de verificación y pasos para reconstruir el tema desde cero.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular CLI](https://angular.dev/tools/cli)
+- [Angular SSG / prerendering](https://angular.dev/guide/prerendering)
