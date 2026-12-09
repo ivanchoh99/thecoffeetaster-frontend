@@ -5,41 +5,40 @@
     <p class="eyebrow">Bitácora</p>
     <h1>Historias de café</h1>
     <p class="intro">
-      Catas, viajes, recetas y aprendizajes. Cada artículo vive en un archivo
-      Markdown y puede enlazarse con uno o varios cafés del catálogo.
+      Catas, viajes, recetas y aprendizajes. Cada artículo tiene una historia que contar.
     </p>
   </header>
 
   <section class="list" aria-label="Artículos del blog">
     @for (post of posts(); track post.slug) {
-      <article class="post-card">
-        <p class="post-date">
-          <time [attr.datetime]="post.date">{{ post.date }}</time>
-          · {{ post.readTime }}
-        </p>
+    <article class="post-card">
+      <p class="post-date">
+        <time [attr.datetime]="post.date">{{ post.date }}</time>
+        · {{ post.readTime }}
+      </p>
 
-        <h2>
-          <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
-        </h2>
+      <h2>
+        <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+      </h2>
 
-        <p class="summary">{{ post.summary }}</p>
+      <p class="summary">{{ post.summary }}</p>
 
-        <ul class="tags" aria-label="Etiquetas">
-          @for (tag of post.tags; track tag) {
-            <li>{{ tag }}</li>
-          }
-        </ul>
-
-        @if (relatedNames(post).length) {
-          <p class="related">
-            Cafés: {{ relatedNames(post).join(', ') }}
-          </p>
+      <ul class="tags" aria-label="Etiquetas">
+        @for (tag of post.tags; track tag) {
+        <li>{{ tag }}</li>
         }
+      </ul>
 
-        <a class="read-more" [routerLink]="['/blog', post.slug]">Leer artículo →</a>
-      </article>
+      @if (relatedNames(post).length) {
+      <p class="related">
+        Cafés: {{ relatedNames(post).join(', ') }}
+      </p>
+      }
+
+      <a class="read-more" [routerLink]="['/blog', post.slug]">Leer artículo →</a>
+    </article>
     } @empty {
-      <p class="empty">Todavía no hay artículos publicados.</p>
+    <p class="empty">Todavía no hay artículos publicados.</p>
     }
   </section>
 </main>
