@@ -1,0 +1,105 @@
+<app-header />
+
+<main class="support-page">
+  <!-- HERO -->
+  <section class="support-hero" aria-labelledby="support-title">
+    <p class="eyebrow">Apoya el proyecto</p>
+    <div class="support-hero-grid">
+      <h1 id="support-title">Invítame<br />un café</h1>
+      <div class="support-hero-aside">
+        <p class="subtitle">
+          TheCoffeeTaster es un proyecto independiente, sin anuncios ni
+          contenido patrocinado. Si te ha servido para preparar mejores tazas,
+          puedes ayudar a mantenerlo y a seguir publicando guías y reseñas.
+        </p>
+        <nav class="support-actions" aria-label="Formas de apoyar">
+          <a
+            class="btn btn--solid"
+            [href]="support.kofiUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">☕</span> Donar en Ko-fi
+            <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="btn btn--ghost" (click)="scrollToBreB()">
+            Donar con Bre-B
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRE-B -->
+  <section id="bre-b" class="section" aria-labelledby="bre-b-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">01 — Desde Colombia</p>
+        <h2 id="bre-b-title">Bre-B, sin intermediarios</h2>
+      </div>
+
+      <div class="section-body">
+        <div class="bre-b-card">
+          <figure class="qr">
+            <img
+              class="qr-image"
+              [src]="support.breBQr"
+              alt="Código QR para donar por Bre-B"
+              width="240"
+              height="240"
+              loading="lazy"
+            />
+            <figcaption>Escanea desde la app de tu banco</figcaption>
+          </figure>
+
+          <div class="bre-b-info">
+            <p class="lead">
+              Si estás en Colombia, la forma más directa es enviar un aporte
+              por Bre-B. Escanea el código con la app de tu banco y el dinero
+              llega completo al proyecto.
+            </p>
+
+            <dl class="support-data">
+              <div>
+                <dt>Llave</dt>
+                <dd>{{ support.breBKey }}</dd>
+              </div>
+              <div>
+                <dt>Titular</dt>
+                <dd>{{ support.breBHolder }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCIA -->
+  <section class="section section--note" aria-labelledby="note-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">02 — Transparencia</p>
+        <h2 id="note-title">Qué hago con tu apoyo</h2>
+      </div>
+
+      <div class="section-body">
+        <ul class="support-notes">
+          <li>Comprar café para seguir probando y reseñando orígenes y tostadores.</li>
+          <li>Mantener el dominio y el hosting del sitio.</li>
+          <li>Dedicar más tiempo a guías y recetas para quienes están empezando.</li>
+        </ul>
+        <p class="note">
+          Los aportes son voluntarios: no corresponden a una compra, suscripción
+          ni donación deducible de impuestos. Gracias por acompañar el proyecto.
+        </p>
+        <a class="btn btn--ghost" routerLink="/">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-mark">TheCoffeeTaster</span>
+    <p>© {{ currentYear }} · Aprendiendo de café desde cero, una taza a la vez.</p>
+  </footer>
+</main>
