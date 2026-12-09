@@ -19,6 +19,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'cafes', renderMode: RenderMode.Prerender },
   { path: 'blog', renderMode: RenderMode.Prerender },
+  { path: 'apoya', renderMode: RenderMode.Prerender },
   {
     path: 'cafes/:slug',
     renderMode: RenderMode.Prerender,

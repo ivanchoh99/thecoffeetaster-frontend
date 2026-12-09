@@ -32,6 +32,11 @@ export const routes: Routes = [
     loadComponent: () => import('./page/blog-post/blog-post').then((m) => m.BlogPost),
   },
   {
+    path: 'apoya',
+    title: 'Apoya el proyecto — TheCoffeeTaster',
+    loadComponent: () => import('./page/support/support').then((m) => m.Support),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
