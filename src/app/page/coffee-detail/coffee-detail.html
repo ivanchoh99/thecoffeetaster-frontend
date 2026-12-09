@@ -2,126 +2,133 @@
 
 <main class="page">
   @if (coffee(); as c) {
-    <a class="back" routerLink="/cafes">← Volver al catálogo</a>
+  <a class="back" routerLink="/cafes">← Volver al catálogo</a>
 
-    <header class="head">
-      <p class="eyebrow">
-        {{ content.coffeeTypeLabel(c.type) }} · {{ content.processLabel(c.process) }}
-      </p>
-      <h1>{{ content.coffeeName(c) }}</h1>
-      <p class="origin">
-        {{ c.origin.farm }} · {{ c.origin.region }}, {{ c.origin.country }} ·
-        {{ c.origin.altitudeMasl }} msnm
-      </p>
-    </header>
+  <header class="head">
+    <p class="eyebrow">
+      {{ content.coffeeTypeLabel(c.type) }} · {{ content.processLabel(c.process) }}
+    </p>
+    <h1>{{ content.coffeeName(c) }}</h1>
+    <p class="origin">
+      {{ c.origin.farm }} · {{ c.origin.region }}, {{ c.origin.country }} ·
+      {{ c.origin.altitudeMasl }} msnm
+    </p>
+  </header>
 
-    <section class="facts" aria-label="Datos del café">
-      <div class="fact">
-        <span>Tipo</span>
-        <strong>{{ content.coffeeTypeLabel(c.type) }}</strong>
-      </div>
-      <div class="fact">
-        <span>Variedad</span>
-        <strong>{{ c.variety }}</strong>
-      </div>
-      <div class="fact">
-        <span>Proceso</span>
-        <strong>{{ content.processLabel(c.process) }}</strong>
-      </div>
-      <div class="fact">
-        <span>Tueste</span>
-        <strong>{{ content.roastLevelLabel(c.roastLevel) }} · {{ c.roastDate }}</strong>
-      </div>
-      @if (c.score !== undefined) {
-        <div class="fact">
-          <span>Puntaje</span>
-          <strong>{{ c.score }} pts</strong>
-        </div>
-      }
-      @if (c.packageSizeGr !== undefined) {
-        <div class="fact">
-          <span>Paquete</span>
-          <strong>{{ c.packageSizeGr }} g</strong>
-        </div>
-      }
-    </section>
-
-    <section class="notes-block" aria-labelledby="notes-title">
-      <h2 id="notes-title">Notas de cata</h2>
-      <ul class="notes">
-        @for (note of c.tastingNotes; track note) {
-          <li>{{ note }}</li>
-        }
-      </ul>
-    </section>
-
-    <section class="recipes" aria-labelledby="recipes-title">
-      <h2 id="recipes-title">Recetas</h2>
-
-      @for (recipe of recipes(); track recipe.id) {
-        <article class="recipe">
-          <header class="recipe-head">
-            <div>
-              <p class="recipe-method">{{ content.methodLabel(recipe.method) }}</p>
-              <h3>{{ recipe.name }}</h3>
-            </div>
-            <p class="ratio">{{ recipe.ratio }}</p>
-          </header>
-
-          <dl class="params">
-            <div>
-              <dt>Dosis</dt>
-              <dd>{{ recipe.doseGr }} g</dd>
-            </div>
-            <div>
-              <dt>Agua</dt>
-              <dd>{{ recipe.yieldGr }} g</dd>
-            </div>
-            <div>
-              <dt>Temperatura</dt>
-              <dd>{{ recipe.waterTempC }} °C</dd>
-            </div>
-            <div>
-              <dt>Molienda</dt>
-              <dd>{{ recipe.grindSize }}</dd>
-            </div>
-            <div>
-              <dt>Tiempo</dt>
-              <dd>{{ recipe.brewTimeSec }} s</dd>
-            </div>
-            <div>
-              <dt>Café/agua</dt>
-              <dd>{{ metrics(recipe).waterPerCoffee }} g agua / 1 g café</dd>
-            </div>
-          </dl>
-
-          <h4>Pasos</h4>
-          <ol class="steps">
-            @for (step of recipe.steps; track $index) {
-              <li>{{ step }}</li>
-            }
-          </ol>
-
-          @if (recipe.tips?.length) {
-            <div class="tips">
-              <h4>Consejos</h4>
-              <ul>
-                @for (tip of recipe.tips; track $index) {
-                  <li>{{ tip }}</li>
-                }
-              </ul>
-            </div>
-          }
-        </article>
-      } @empty {
-        <p class="empty-recipes">Este café todavía no tiene recetas en recipes.json.</p>
-      }
-    </section>
-  } @else {
-    <div class="not-found">
-      <h1>Café no encontrado</h1>
-      <p>El café que buscas no está en el catálogo local.</p>
-      <a class="back" routerLink="/cafes">← Volver al catálogo</a>
+  <section class="facts" aria-label="Datos del café">
+    <div class="fact">
+      <span>Tipo</span>
+      <strong>{{ content.coffeeTypeLabel(c.type) }}</strong>
     </div>
+    <div class="fact">
+      <span>Variedad</span>
+      <strong>{{ c.variety }}</strong>
+    </div>
+    <div class="fact">
+      <span>Proceso</span>
+      <strong>{{ content.processLabel(c.process) }}</strong>
+    </div>
+    <div class="fact">
+      <span>Tueste</span>
+      <strong>{{ content.roastLevelLabel(c.roastLevel) }} @if(c.roastDate) { · {{ c.roastDate }} }</strong>
+    </div>
+    @if (c.score !== undefined) {
+    <div class="fact">
+      <span>Puntaje</span>
+      <strong>{{ c.score }} pts</strong>
+    </div>
+    }
+    @if (c.packageSizeGr !== undefined) {
+    <div class="fact">
+      <span>Paquete</span>
+      <strong>{{ c.packageSizeGr }} g</strong>
+    </div>
+    }
+
+    @if(c.priceCop !== undefined) {
+    <div class="fact">
+      <span>Precio</span>
+      <strong>{{ c.priceCop | copCurrency }}</strong>
+    </div>
+    }
+  </section>
+
+  <section class="notes-block" aria-labelledby="notes-title">
+    <h2 id="notes-title">Notas de cata</h2>
+    <ul class="notes">
+      @for (note of c.tastingNotes; track note) {
+      <li>{{ note }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="recipes" aria-labelledby="recipes-title">
+    <h2 id="recipes-title">Recetas</h2>
+
+    @for (recipe of recipes(); track recipe.id) {
+    <article class="recipe">
+      <header class="recipe-head">
+        <div>
+          <p class="recipe-method">{{ content.methodLabel(recipe.method) }}</p>
+          <h3>{{ recipe.name }}</h3>
+        </div>
+        <p class="ratio">{{ recipe.ratio }}</p>
+      </header>
+
+      <dl class="params">
+        <div>
+          <dt>Dosis</dt>
+          <dd>{{ recipe.doseGr }} g</dd>
+        </div>
+        <div>
+          <dt>Agua</dt>
+          <dd>{{ recipe.yieldGr }} g</dd>
+        </div>
+        <div>
+          <dt>Temperatura</dt>
+          <dd>{{ recipe.waterTempC }} °C</dd>
+        </div>
+        <div>
+          <dt>Molienda</dt>
+          <dd>{{ recipe.grindSize }}</dd>
+        </div>
+        <div>
+          <dt>Tiempo</dt>
+          <dd>{{ recipe.brewTimeSec }} s</dd>
+        </div>
+        <div>
+          <dt>Café/agua</dt>
+          <dd>{{ metrics(recipe).waterPerCoffee }} g agua / 1 g café</dd>
+        </div>
+      </dl>
+
+      <h4>Pasos</h4>
+      <ol class="steps">
+        @for (step of recipe.steps; track $index) {
+        <li>{{ step }}</li>
+        }
+      </ol>
+
+      @if (recipe.tips?.length) {
+      <div class="tips">
+        <h4>Consejos</h4>
+        <ul>
+          @for (tip of recipe.tips; track $index) {
+          <li>{{ tip }}</li>
+          }
+        </ul>
+      </div>
+      }
+    </article>
+    } @empty {
+    <p class="empty-recipes">Este café todavía no tiene recetas en recipes.json.</p>
+    }
+  </section>
+  } @else {
+  <div class="not-found">
+    <h1>Café no encontrado</h1>
+    <p>El café que buscas no está en el catálogo local.</p>
+    <a class="back" routerLink="/cafes">← Volver al catálogo</a>
+  </div>
   }
 </main>

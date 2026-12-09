@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 
 import { Header } from '../../components/header/header';
 import { CoffeeRecipe } from '../../models/coffee-content.model';
+import { CopCurrency } from '../../pipes/cop-currency.pipe';
 import { ContentService } from '../../services/content.service';
 
 @Component({
   selector: 'app-coffee-detail',
-  imports: [Header, RouterLink],
+  imports: [Header, RouterLink, CopCurrency],
   templateUrl: './coffee-detail.html',
   styleUrl: './coffee-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
