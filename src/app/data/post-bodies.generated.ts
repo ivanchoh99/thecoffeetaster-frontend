@@ -2,4 +2,6 @@
 // Run `pnpm run generate:content` to refresh after changing public/posts/*.md.
 // Used only during prerendering to inline the Markdown into the static HTML.
 
-export const POST_BODIES: Record<string, string> = {};
+export const POST_BODIES: Record<string, string> = {
+  "el-comienzo-de-este-camino": "# El comienzo de este camino\n\n> Este es el inicio de este viaje, que quiero comparir con todos ustedes\n\nAntes que nada te doy la bienvenida a este espacio, por ahora es solo un espació de publicación privado,\npero quiero llegar a abrirlo para que todos ustedes puedan registrar sus preparaciones, crearemos una comunidad !!!\n\n## Por qué este blog\n\n## Qué vas a encontrar\n\n> Te gusta esta idea. Puedes apoyarme con tu apoyo o donando para hacer crecer este proyecto\n"
+};

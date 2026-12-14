@@ -1,4 +1,14 @@
 {
   "version": "1.0.0",
-  "posts": []
+  "posts": [
+    {
+      "slug": "el-comienzo-de-este-camino",
+      "title": "El comienzo de este camino",
+      "date": "2026-12-12",
+      "summary": "Primeras notas de esta bitácora: por qué nace TheCoffeeTaster y qué vas a encontrar aquí.",
+      "tags": ["bitácora", "café de especialidad"],
+      "readTime": "1 min",
+      "relatedCoffeeSlugs": []
+    }
+  ]
 }
