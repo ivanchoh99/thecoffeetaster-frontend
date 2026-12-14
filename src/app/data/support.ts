@@ -18,6 +18,6 @@ export interface SupportConfig {
 export const SUPPORT: SupportConfig = {
   kofiUrl: 'https://ko-fi.com/ivanhernancarvajalacevedo',
   breBQr: 'bre-b-qr.svg',
-  breBKey: '....',
+  breBKey: '@NEQUIIVA21508',
   breBHolder: 'Iván Carvajal',
 };
