@@ -1,8 +1,36 @@
 {
-  "version": "1.0.0",
-  "coffeeTypes": {
+  "version": "2.0.0",
+  "species": {
+    "arabica": {
+      "label": "Arábica"
+    },
+    "robusta": {
+      "label": "Robusta"
+    },
+    "liberica": {
+      "label": "Libérica"
+    }
+  },
+  "varieties": {
+    "castillo": {
+      "label": "Castillo"
+    },
+    "caturra": {
+      "label": "Caturra"
+    },
     "bourbon-rosado": {
-      "label": "Bourbon Rosado"
+      "label": "Borbón Rosado"
+    },
+    "geisha": {
+      "label": "Geisha"
+    }
+  },
+  "originTypes": {
+    "single-origin": {
+      "label": "Single Origin"
+    },
+    "blend": {
+      "label": "Blend"
     }
   },
   "methods": {

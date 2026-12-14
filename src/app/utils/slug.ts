@@ -1,8 +1,9 @@
 /**
  * Utilidades compartidas para generar identificadores y slugs estables.
  *
- * Los slugs de los cafés se derivan de `farm + variety` si no se indica uno
- * manualmente. Los IDs de cafés y recetas también se derivan si faltan.
+ * Los slugs de los cafés se derivan de `farm + variety` (la clave de la
+ * variedad) si no se indica uno manualmente. Los IDs de cafés y recetas también
+ * se derivan si faltan.
  */
 
 export interface CoffeeSlugInput {

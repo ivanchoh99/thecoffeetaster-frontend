@@ -4,27 +4,48 @@
  * - JSON: datos estructurados y filtrables (cafés + recetas + manifiesto de posts).
  * - Markdown: artículos narrativos del blog en public/posts/.
  *
- * Los tipos de café, métodos, procesos y niveles de tueste viven en
- * `src/app/data/taxonomy.json`. Los tipos TypeScript y las etiquetas se derivan
- * de ese único archivo: para agregar o renombrar una opción solo hay que editar
- * la taxonomía.
+ * Los cafés se describen en varias dimensiones independientes, siguiendo lo
+ * que suele mezclarse bajo la palabra «tipo» en una etiqueta:
+ *
+ * - `species`: especie botánica (Arábica, Robusta…).
+ * - `variety`: variedad/genética de la planta (Castillo, Caturra, Geisha…).
+ * - `originType`: café de un solo origen o mezcla (Single Origin, Blend).
+ * - `process`: proceso (Lavado, Natural…).
+ * - `roastLevel`: nivel de tueste (Claro, Medio, Oscuro…).
+ *
+ * Especies, variedades, tipos de origen, métodos, procesos y niveles de tueste
+ * viven en `src/app/data/taxonomy.json`. Los tipos TypeScript y las etiquetas se
+ * derivan de ese único archivo: para agregar o renombrar una opción solo hay que
+ * editar la taxonomía.
  */
 
 import taxonomy from '../data/taxonomy.json';
 
-export type CoffeeType = keyof typeof taxonomy.coffeeTypes;
+export type CoffeeSpecies = keyof typeof taxonomy.species;
+export type CoffeeVariety = keyof typeof taxonomy.varieties;
+export type OriginType = keyof typeof taxonomy.originTypes;
 export type BrewMethod = keyof typeof taxonomy.methods;
 export type CoffeeProcess = keyof typeof taxonomy.processes;
 export type RoastLevel = keyof typeof taxonomy.roastLevels;
 
-export const COFFEE_TYPES = Object.keys(taxonomy.coffeeTypes) as CoffeeType[];
+export const COFFEE_SPECIES = Object.keys(taxonomy.species) as CoffeeSpecies[];
+export const COFFEE_VARIETIES = Object.keys(taxonomy.varieties) as CoffeeVariety[];
+export const ORIGIN_TYPES = Object.keys(taxonomy.originTypes) as OriginType[];
 export const BREW_METHODS = Object.keys(taxonomy.methods) as BrewMethod[];
 export const COFFEE_PROCESSES = Object.keys(taxonomy.processes) as CoffeeProcess[];
 export const ROAST_LEVELS = Object.keys(taxonomy.roastLevels) as RoastLevel[];
 
-export const COFFEE_TYPE_LABELS: Record<CoffeeType, string> = Object.fromEntries(
-  Object.entries(taxonomy.coffeeTypes).map(([key, value]) => [key, value.label]),
-) as Record<CoffeeType, string>;
+export const SPECIES_LABELS: Record<CoffeeSpecies, string> = Object.fromEntries(
+  Object.entries(taxonomy.species).map(([key, value]) => [key, value.label]),
+) as Record<CoffeeSpecies, string>;
+
+export const VARIETY_LABELS: Record<CoffeeVariety, string> = Object.fromEntries(
+  Object.entries(taxonomy.varieties).map(([key, value]) => [key, value.label]),
+) as Record<CoffeeVariety, string>;
+
+export const ORIGIN_TYPE_LABELS: Record<OriginType, string> = Object.fromEntries(
+  Object.entries(taxonomy.originTypes).map(([key, value]) => [key, value.label]),
+) as Record<OriginType, string>;
 
 export const BREW_METHOD_LABELS: Record<BrewMethod, string> = Object.fromEntries(
   Object.entries(taxonomy.methods).map(([key, value]) => [key, value.label]),
@@ -76,12 +97,16 @@ export interface Coffee {
   id?: string;
   /** Opcional: si falta, se genera desde `farm + variety`. */
   slug?: string;
-  /** Opcional: si falta, la UI usa `${farm} — ${variety}`. */
+  /** Opcional: si falta, la UI usa `${farm} — <etiqueta de variedad>`. */
   name?: string;
   farm: string;
   origin: CoffeeOrigin;
-  variety: string;
-  type: CoffeeType;
+  /** Genética de la planta: Castillo, Caturra, Borbón Rosado, Geisha… */
+  variety: CoffeeVariety;
+  /** Especie botánica: Arábica, Robusta, Libérica… */
+  species: CoffeeSpecies;
+  /** Un solo origen o mezcla: Single Origin, Blend… */
+  originType: OriginType;
   process: CoffeeProcess;
   roastDate: string; // ISO YYYY-MM-DD
   roastLevel: RoastLevel;
@@ -128,7 +153,8 @@ export interface PostsDb {
 }
 
 export interface FilterCriteria {
-  type?: CoffeeType;
+  species?: CoffeeSpecies;
+  variety?: CoffeeVariety;
   method?: BrewMethod;
   process?: CoffeeProcess;
   query?: string;

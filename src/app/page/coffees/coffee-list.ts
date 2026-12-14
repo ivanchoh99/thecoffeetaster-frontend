@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Header } from '../../components/header/header';
-import { BrewMethod, CoffeeProcess, CoffeeType } from '../../models/coffee-content.model';
+import { BrewMethod, CoffeeProcess, CoffeeSpecies, CoffeeVariety } from '../../models/coffee-content.model';
 import { ContentService } from '../../services/content.service';
 
 @Component({
@@ -19,9 +19,14 @@ export class CoffeeList {
     this.content.queryFilter.set((event.target as HTMLInputElement).value);
   }
 
-  protected onCoffeeType(event: Event): void {
+  protected onSpecies(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
-    this.content.coffeeTypeFilter.set(value ? (value as CoffeeType) : null);
+    this.content.speciesFilter.set(value ? (value as CoffeeSpecies) : null);
+  }
+
+  protected onVariety(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.content.varietyFilter.set(value ? (value as CoffeeVariety) : null);
   }
 
   protected onMethod(event: Event): void {

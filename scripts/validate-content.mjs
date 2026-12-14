@@ -3,7 +3,7 @@
  * Valida el contenido local antes de generar el sitio.
  *
  * Estructuras:
- * - taxonomy.json: tipos de café, métodos, procesos y tuestes.
+ * - taxonomy.json: especies, variedades, tipos de origen, métodos, procesos y tuestes.
  * - coffees.json: cafés (sin recetas anidadas).
  * - recipes.json: recetas; cada una referencia un único café con `coffeeSlug`.
  * - posts.json: manifiesto del blog.
@@ -29,7 +29,14 @@ const POSTS_PATH = path.join(ROOT, 'src/app/data/posts.json');
 const TAXONOMY_PATH = path.join(ROOT, 'src/app/data/taxonomy.json');
 const POSTS_DIR = path.join(ROOT, 'public/posts');
 
-const TAXONOMY_SECTIONS = ['coffeeTypes', 'methods', 'processes', 'roastLevels'];
+const TAXONOMY_SECTIONS = [
+  'species',
+  'varieties',
+  'originTypes',
+  'methods',
+  'processes',
+  'roastLevels',
+];
 const WATER_TYPES = ['embotellada', 'de-tanque', 'filtrada', 'destilada-mineralizada'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KEY_RE = /^[a-zA-Z][a-zA-Z0-9-]*$/;
@@ -189,7 +196,7 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
     }
 
     /* Campos obligatorios */
-    for (const field of ['farm', 'variety', 'type', 'process', 'roastLevel']) {
+    for (const field of ['farm', 'variety', 'species', 'originType', 'process', 'roastLevel']) {
       if (!isString(coffee[field])) {
         errors.push(`${coffeePath}.${field}: texto obligatorio`);
       }
@@ -227,37 +234,25 @@ function validateCoffees(db, taxonomyKeys, errors, warnings) {
     }
     ids.add(id);
 
-    if (
-      taxonomyKeys.coffeeTypes.size > 0 &&
-      isString(coffee.type) &&
-      !taxonomyKeys.coffeeTypes.has(coffee.type)
-    ) {
-      errors.push(
-        `${coffeePath}.type: "${coffee.type}" no existe en taxonomy.coffeeTypes ` +
-        `(${[...taxonomyKeys.coffeeTypes].join(', ')})`,
-      );
-    }
+    const taxonomyFields = [
+      ['variety', 'varieties'],
+      ['species', 'species'],
+      ['originType', 'originTypes'],
+      ['process', 'processes'],
+      ['roastLevel', 'roastLevels'],
+    ];
 
-    if (
-      taxonomyKeys.processes.size > 0 &&
-      isString(coffee.process) &&
-      !taxonomyKeys.processes.has(coffee.process)
-    ) {
-      errors.push(
-        `${coffeePath}.process: "${coffee.process}" no existe en taxonomy.processes ` +
-        `(${[...taxonomyKeys.processes].join(', ')})`,
-      );
-    }
-
-    if (
-      taxonomyKeys.roastLevels.size > 0 &&
-      isString(coffee.roastLevel) &&
-      !taxonomyKeys.roastLevels.has(coffee.roastLevel)
-    ) {
-      errors.push(
-        `${coffeePath}.roastLevel: "${coffee.roastLevel}" no existe en taxonomy.roastLevels ` +
-        `(${[...taxonomyKeys.roastLevels].join(', ')})`,
-      );
+    for (const [field, section] of taxonomyFields) {
+      if (
+        taxonomyKeys[section].size > 0 &&
+        isString(coffee[field]) &&
+        !taxonomyKeys[section].has(coffee[field])
+      ) {
+        errors.push(
+          `${coffeePath}.${field}: "${coffee[field]}" no existe en taxonomy.${section} ` +
+          `(${[...taxonomyKeys[section]].join(', ')})`,
+        );
+      }
     }
     if (isString(coffee.roastDate)) {
       if (!isValidDate(coffee.roastDate)) {

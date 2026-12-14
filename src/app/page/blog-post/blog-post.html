@@ -25,8 +25,8 @@
               <li>
                 <a [routerLink]="['/cafes', coffee.slug]">{{ content.coffeeName(coffee) }}</a>
                 <span>
-                  {{ content.coffeeTypeLabel(coffee.type) }} ·
-                  {{ coffee.variety }} · {{ content.processLabel(coffee.process) }}
+                  {{ content.varietyLabel(coffee.variety) }} ·
+                  {{ content.speciesLabel(coffee.species) }} · {{ content.processLabel(coffee.process) }}
                 </span>
               </li>
             }

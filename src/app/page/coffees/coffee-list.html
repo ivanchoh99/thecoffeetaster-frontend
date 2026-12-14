@@ -18,11 +18,21 @@
     </label>
 
     <label class="field">
-      <span>Tipo</span>
-      <select [value]="content.coffeeTypeFilter() ?? ''" (change)="onCoffeeType($event)">
-        <option value="">Todos</option>
-        @for (type of content.coffeeTypes(); track type) {
-        <option [value]="type">{{ content.coffeeTypeLabel(type) }}</option>
+      <span>Variedad</span>
+      <select [value]="content.varietyFilter() ?? ''" (change)="onVariety($event)">
+        <option value="">Todas</option>
+        @for (variety of content.coffeeVarieties(); track variety) {
+        <option [value]="variety">{{ content.varietyLabel(variety) }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Especie</span>
+      <select [value]="content.speciesFilter() ?? ''" (change)="onSpecies($event)">
+        <option value="">Todas</option>
+        @for (species of content.coffeeSpecies(); track species) {
+        <option [value]="species">{{ content.speciesLabel(species) }}</option>
         }
       </select>
     </label>
@@ -59,7 +69,7 @@
     @for (coffee of content.filteredCoffees(); track coffee.id) {
     <article class="card">
       <p class="card-kicker">
-        {{ content.coffeeTypeLabel(coffee.type) }} ·
+        {{ content.varietyLabel(coffee.variety) }} ·
         {{ content.processLabel(coffee.process) }}
       </p>
       <h2>
@@ -67,7 +77,9 @@
       </h2>
       <p class="meta">
         {{ coffee.origin.region }}, {{ coffee.origin.country }} ·
-        {{ coffee.variety }} @if( coffee.origin.altitudeMasl !== 0) {
+        {{ content.speciesLabel(coffee.species) }} ·
+        {{ content.originTypeLabel(coffee.originType) }}
+        @if( coffee.origin.altitudeMasl !== 0) {
         · {{ coffee.origin.altitudeMasl }} msnm
         }
       </p>

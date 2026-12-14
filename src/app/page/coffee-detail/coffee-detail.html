@@ -6,7 +6,8 @@
 
   <header class="head">
     <p class="eyebrow">
-      {{ content.coffeeTypeLabel(c.type) }} · {{ content.processLabel(c.process) }}
+      {{ content.speciesLabel(c.species) }} · {{ content.varietyLabel(c.variety) }} ·
+      {{ content.processLabel(c.process) }}
     </p>
     <h1>{{ content.coffeeName(c) }}</h1>
     <p class="origin">
@@ -17,12 +18,16 @@
 
   <section class="facts" aria-label="Datos del café">
     <div class="fact">
-      <span>Tipo</span>
-      <strong>{{ content.coffeeTypeLabel(c.type) }}</strong>
+      <span>Especie</span>
+      <strong>{{ content.speciesLabel(c.species) }}</strong>
     </div>
     <div class="fact">
       <span>Variedad</span>
-      <strong>{{ c.variety }}</strong>
+      <strong>{{ content.varietyLabel(c.variety) }}</strong>
+    </div>
+    <div class="fact">
+      <span>Tipo</span>
+      <strong>{{ content.originTypeLabel(c.originType) }}</strong>
     </div>
     <div class="fact">
       <span>Proceso</span>

@@ -20,12 +20,20 @@ tener varias recetas.
 
 Antes de escribir, revisa `src/app/data/taxonomy.json`. Hoy permite:
 
-| Campo | Valores disponibles |
-| :--- | :--- |
-| `type` | `bourbon-rosado` |
-| `process` | `lavado` |
-| `method` | `frenchPress`, `moka`, `olleta` |
-| `roastLevel` | `medio` |
+| Campo | Qué describe | Valores disponibles |
+| :--- | :--- | :--- |
+| `species` | Especie botánica | `arabica`, `robusta`, `liberica` |
+| `variety` | Genética de la planta | `castillo`, `caturra`, `bourbon-rosado`, `geisha` |
+| `originType` | Un solo origen o mezcla | `single-origin`, `blend` |
+| `process` | Proceso | `lavado` |
+| `method` | Método de preparación | `frenchPress`, `moka`, `olleta` |
+| `roastLevel` | Nivel de tueste | `medio` |
+
+En una etiqueta, «variedad» y «tipo» suelen aparecer juntos, pero describen
+cosas distintas: la **variedad** es la genética de la planta (Castillo, Caturra,
+Borbón Rosado, Geisha) y lo que llamamos **tipo** agrupa dimensiones separadas
+como la especie (Arábica), el origen (Single Origin o Blend), el proceso
+(Lavado) y el tueste (Medio). Por eso cada dimensión tiene su propio campo.
 
 Si necesitas otro valor, agrégalo primero a `taxonomy.json`; de lo contrario el
 validador lo rechazará.
@@ -43,8 +51,9 @@ Archivo: `src/app/data/coffees.json`
   "coffees": [
     {
       "farm": "Finca X",
-      "variety": "Bourbon Rosado",
-      "type": "bourbon-rosado",
+      "variety": "bourbon-rosado",
+      "species": "arabica",
+      "originType": "single-origin",
       "process": "lavado",
       "roastDate": "2026-12-06",
       "roastLevel": "medio",
@@ -73,14 +82,16 @@ Archivo: `src/app/data/coffees.json`
 - `id`: **opcional**. Si no lo pones, se genera como `coffee-<slug>`.
 - `slug`: **opcional**. Si no lo pones, se genera a partir de `farm + variety`.
 - `farm`: productor o marca.
-- `variety`: variedad del café.
-- `name`: **opcional**. Si no lo pones, la UI muestra `farm — variety`.
-- `type`, `process` y `roastLevel`: deben existir en `taxonomy.json`.
+- `variety`: clave de la variedad en `taxonomy.varieties` (genética de la planta).
+- `species`: clave de la especie en `taxonomy.species`.
+- `originType`: clave del tipo de origen en `taxonomy.originTypes` (`single-origin` o `blend`).
+- `name`: **opcional**. Si no lo pones, la UI muestra `farm — <variedad>`.
+- `process` y `roastLevel`: deben existir en `taxonomy.json`.
 - `roastDate`: formato `YYYY-MM-DD`.
 - `tastingNotes`: array de textos.
 - **No incluyas `recipes` aquí**: van en `recipes.json`.
 
-Con `farm: "Finca X"` y `variety: "Bourbon Rosado"`, el slug generado es:
+Con `farm: "Finca X"` y `variety: "bourbon-rosado"`, el slug generado es:
 
 ```text
 finca-x-bourbon-rosado

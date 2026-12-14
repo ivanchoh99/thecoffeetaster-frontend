@@ -14,11 +14,15 @@ import {
   COFFEE_PROCESSES,
   CoffeeProcess,
   CoffeeRecipe,
-  COFFEE_TYPE_LABELS,
-  COFFEE_TYPES,
-  CoffeeType,
+  COFFEE_SPECIES,
+  CoffeeSpecies,
+  COFFEE_VARIETIES,
+  CoffeeVariety,
   CoffeesDb,
   FilterCriteria,
+  ORIGIN_TYPE_LABELS,
+  ORIGIN_TYPES,
+  OriginType,
   PostMeta,
   PostsDb,
   PROCESS_LABELS,
@@ -28,6 +32,8 @@ import {
   ROAST_LEVEL_LABELS,
   ROAST_LEVELS,
   RoastLevel,
+  SPECIES_LABELS,
+  VARIETY_LABELS,
 } from '../models/coffee-content.model';
 import { coffeeSlug, slugify, uniqueId } from '../utils/slug';
 import coffeesRaw from '../data/coffees.json';
@@ -99,7 +105,8 @@ export class ContentService {
   readonly posts = signal<PostMeta[]>(postsDb.posts);
 
   /* Estado de filtros reutilizable por cualquier pantalla. */
-  readonly coffeeTypeFilter = signal<CoffeeType | null>(null);
+  readonly speciesFilter = signal<CoffeeSpecies | null>(null);
+  readonly varietyFilter = signal<CoffeeVariety | null>(null);
   readonly methodFilter = signal<BrewMethod | null>(null);
   readonly processFilter = signal<CoffeeProcess | null>(null);
   readonly queryFilter = signal('');
@@ -128,7 +135,9 @@ export class ContentService {
    * Así las opciones existen aunque todavía no haya cafés de ese tipo y el
    * orden se controla editando un único archivo.
    */
-  readonly coffeeTypes = computed<CoffeeType[]>(() => COFFEE_TYPES);
+  readonly coffeeSpecies = computed<CoffeeSpecies[]>(() => COFFEE_SPECIES);
+  readonly coffeeVarieties = computed<CoffeeVariety[]>(() => COFFEE_VARIETIES);
+  readonly originTypes = computed<OriginType[]>(() => ORIGIN_TYPES);
   readonly brewMethods = computed<BrewMethod[]>(() => BREW_METHODS);
   readonly processes = computed<CoffeeProcess[]>(() => COFFEE_PROCESSES);
   readonly roastLevels = computed<RoastLevel[]>(() => ROAST_LEVELS);
@@ -136,7 +145,8 @@ export class ContentService {
   /* Listado de cafés filtrado por el estado actual. */
   readonly filteredCoffees = computed(() =>
     this.applyFilters({
-      type: this.coffeeTypeFilter() ?? undefined,
+      species: this.speciesFilter() ?? undefined,
+      variety: this.varietyFilter() ?? undefined,
       method: this.methodFilter() ?? undefined,
       process: this.processFilter() ?? undefined,
       query: this.queryFilter(),
@@ -151,13 +161,21 @@ export class ContentService {
   /* ------------------------------------------------------------------ */
   /*  Etiquetas legibles                                                */
   /* ------------------------------------------------------------------ */
-  /** Nombre visible: `name` si existe, o `farm — variety`. */
+  /** Nombre visible: `name` si existe, o `farm — <variedad>`. */
   coffeeName(coffee: Coffee): string {
-    return coffee.name?.trim() || `${coffee.farm} — ${coffee.variety}`;
+    return coffee.name?.trim() || `${coffee.farm} — ${this.varietyLabel(coffee.variety)}`;
   }
 
-  coffeeTypeLabel(type: CoffeeType): string {
-    return COFFEE_TYPE_LABELS[type] ?? type;
+  speciesLabel(species: CoffeeSpecies): string {
+    return SPECIES_LABELS[species] ?? species;
+  }
+
+  varietyLabel(variety: CoffeeVariety): string {
+    return VARIETY_LABELS[variety] ?? variety;
+  }
+
+  originTypeLabel(originType: OriginType): string {
+    return ORIGIN_TYPE_LABELS[originType] ?? originType;
   }
 
   methodLabel(method: BrewMethod): string {
@@ -180,8 +198,12 @@ export class ContentService {
   applyFilters(criteria: FilterCriteria): ResolvedCoffee[] {
     let result = this.coffees();
 
-    if (criteria.type) {
-      result = result.filter((coffee) => coffee.type === criteria.type);
+    if (criteria.species) {
+      result = result.filter((coffee) => coffee.species === criteria.species);
+    }
+
+    if (criteria.variety) {
+      result = result.filter((coffee) => coffee.variety === criteria.variety);
     }
 
     if (criteria.method) {
@@ -203,8 +225,9 @@ export class ContentService {
           [
             this.coffeeName(coffee),
             coffee.farm,
-            coffee.variety,
-            this.coffeeTypeLabel(coffee.type),
+            this.varietyLabel(coffee.variety),
+            this.speciesLabel(coffee.species),
+            this.originTypeLabel(coffee.originType),
             this.processLabel(coffee.process),
             coffee.origin.region,
             coffee.origin.country,
@@ -224,7 +247,8 @@ export class ContentService {
   }
 
   resetFilters(): void {
-    this.coffeeTypeFilter.set(null);
+    this.speciesFilter.set(null);
+    this.varietyFilter.set(null);
     this.methodFilter.set(null);
     this.processFilter.set(null);
     this.queryFilter.set('');

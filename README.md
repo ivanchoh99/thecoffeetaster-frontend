@@ -18,32 +18,52 @@ servidor de desarrollo en `http://localhost:4200/`.
 
 | Tipo | Ubicación | Uso |
 | :--- | :--- | :--- |
-| Taxonomía | `src/app/data/taxonomy.json` | **Única fuente de verdad** de tipos de café, métodos, procesos y niveles de tueste. |
-| Cafés | `src/app/data/coffees.json` | Datos del café (origen, variedad, tipo, proceso, tueste, notas). Sin recetas anidadas. |
+| Taxonomía | `src/app/data/taxonomy.json` | **Única fuente de verdad** de especies, variedades, tipos de origen, métodos, procesos y niveles de tueste. |
+| Cafés | `src/app/data/coffees.json` | Datos del café (origen, variedad, especie, tipo de origen, proceso, tueste, notas). Sin recetas anidadas. |
 | Recetas | `src/app/data/recipes.json` | Recetas independientes; cada una referencia un único café con `coffeeSlug`. |
 | Manifiesto del blog | `src/app/data/posts.json` | Metadatos ligeros de los artículos y relación con cafés por `slug`. |
 | Artículos | `public/posts/*.md` | Contenido narrativo en Markdown, cargado bajo demanda. |
 
-Los tipos TypeScript (`CoffeeType`, `BrewMethod`, `CoffeeProcess`,
-`RoastLevel`), las etiquetas de la UI y las opciones de los filtros se derivan de
-`taxonomy.json`. Para agregar o renombrar un tipo, método, proceso o tueste,
-edita **solo ese archivo**:
+Los tipos TypeScript (`CoffeeSpecies`, `CoffeeVariety`, `OriginType`,
+`BrewMethod`, `CoffeeProcess`, `RoastLevel`), las etiquetas de la UI y las
+opciones de los filtros se derivan de `taxonomy.json`. Para agregar o renombrar
+una especie, variedad, tipo de origen, método, proceso o tueste, edita **solo ese
+archivo**:
 
 ```json
-"coffeeTypes": {
+"species": {
   "arabica": { "label": "Arábica" },
   "robusta": { "label": "Robusta" },
   "liberica": { "label": "Libérica" }
 },
-"methods": {
-  "v60": { "label": "Hario V60" },
-  "olleta": { "label": "Olleta" }
+"varieties": {
+  "castillo": { "label": "Castillo" },
+  "caturra": { "label": "Caturra" },
+  "bourbon-rosado": { "label": "Borbón Rosado" },
+  "geisha": { "label": "Geisha" }
+},
+"originTypes": {
+  "single-origin": { "label": "Single Origin" },
+  "blend": { "label": "Blend" }
 }
 ```
 
-No guardes `processLabel` ni `methodLabel` dentro de `coffees.json`: esas
-etiquetas se resuelven siempre desde la taxonomía. El campo `type` de cada café
-guarda la clave (`arabica`, `robusta`…), no la etiqueta visible.
+No guardes `speciesLabel`, `varietyLabel`, `processLabel` ni `methodLabel`
+dentro de `coffees.json`: esas etiquetas se resuelven siempre desde la
+taxonomía. Cada café guarda las claves (`arabica`, `bourbon-rosado`…), no las
+etiquetas visibles.
+
+### Variedad no es lo mismo que tipo
+
+La etiqueta de un café suele mezclar conceptos que aquí se guardan por separado:
+
+| En la etiqueta | Qué define | Campo |
+| :--- | :--- | :--- |
+| Variedad | Genética de la planta (Castillo, Caturra, Borbón Rosado, Geisha) | `variety` |
+| Tipo | Especie (Arábica, Robusta) | `species` |
+| Tipo | Mezcla u origen único (Single Origin, Blend) | `originType` |
+| Tipo | Proceso (Lavado, Natural…) | `process` |
+| Tipo | Tueste (Claro, Medio, Oscuro…) | `roastLevel` |
 
 Las recetas ya no viven dentro del café. Van en `recipes.json` y se relacionan
 con un único café mediante `coffeeSlug`:
@@ -79,7 +99,7 @@ pnpm validate:content
 
 El validador comprueba, entre otras cosas:
 
-- Que `type`, `process`, `method` y `roastLevel` existan en `taxonomy.json`.
+- Que `species`, `variety`, `originType`, `process`, `method` y `roastLevel` existan en `taxonomy.json`.
 - Slugs e IDs únicos, manuales o generados, con formato válido.
 - Fechas, números, ratios y pasos de las recetas.
 - Que cada receta tenga su `coffeeSlug` y que ese café exista.
@@ -88,7 +108,7 @@ El validador comprueba, entre otras cosas:
 - Markdown huérfanos (como advertencia).
 
 El campo `name` de un café es opcional: si no lo incluyes, la UI muestra
-`farm — variety`. Si lo incluyes, se respeta como nombre personalizado.
+`farm — <variedad>`. Si lo incluyes, se respeta como nombre personalizado.
 
 Si todo está bien, regenera los artefactos de prerender:
 
