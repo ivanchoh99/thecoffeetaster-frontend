@@ -1,11 +1,4 @@
 :host {
-  --paper: #f9f2e4;
-  --ink: #2b2119;
-  --muted: #6a5644;
-  --line: #ded0b8;
-  --accent: #96631f;
-  --gold: #c9a227;
-
   display: block;
   min-height: 100vh;
   background: var(--paper);
@@ -68,13 +61,13 @@
   padding: 1.6rem 1.75rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 253, 247, 0.6);
+  background: var(--surface-card);
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
 
   &:hover {
-    border-color: #cfbfa2;
+    border-color: var(--card-border-hover);
     background: rgba(201, 162, 39, 0.06);
   }
 

@@ -1,14 +1,4 @@
 :host {
-  --paper: #f9f2e4;
-  --paper-soft: #f1e7d5;
-  --ink: #2b2119;
-  --muted: #6a5644;
-  --line: #ded0b8;
-  --accent: #96631f;
-  --gold: #c9a227;
-  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
   display: block;
   min-height: 100vh;
   min-height: 100svh;
@@ -83,9 +73,9 @@ a:focus-visible {
   color: var(--paper);
 
   &:hover {
-    border-color: var(--brand-roast, #5a3a22);
-    background: var(--brand-roast, #5a3a22);
-    color: #fffaf2;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
   }
 }
 
@@ -202,7 +192,7 @@ a:focus-visible {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 253, 247, 0.5);
+  background: var(--surface-card);
 }
 
 .qr {

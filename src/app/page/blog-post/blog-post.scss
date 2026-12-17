@@ -1,12 +1,4 @@
 :host {
-  --paper: #f9f2e4;
-  --paper-soft: #f1e7d5;
-  --ink: #2b2119;
-  --muted: #6a5644;
-  --line: #ded0b8;
-  --accent: #96631f;
-  --gold: #c9a227;
-
   display: block;
   min-height: 100vh;
   background: var(--paper);
@@ -190,7 +182,7 @@
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 253, 247, 0.55);
+  background: var(--surface-card);
 
   h2 {
     margin: 0 0 1rem;

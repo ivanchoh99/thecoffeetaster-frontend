@@ -2,10 +2,12 @@
 @use './theme-colors' as theme;
 
 html {
-  height: 100%;
+  // `color-scheme` permite que mat.theme emita valores light-dark() y que todo
+  // el tema cambie al alternar el atributo data-theme en <html>.
+  color-scheme: light;
   // secondary no se pasa aparte: mat.theme() lo lee del propio palette primary
   // (el archivo generado ya lo mergea dentro de $primary-palette).
-  @include mat.theme((color: (theme-type: light,
+  @include mat.theme((color: (theme-type: color-scheme,
           primary: theme.$primary-palette,
           tertiary: theme.$tertiary-palette,
         ),
@@ -14,7 +16,29 @@ html {
       ));
 }
 
+/* ------------------------------------------------------------------ */
+/*  Tokens semánticos                                                  */
+/* ------------------------------------------------------------------ */
+
 :root {
+  // Modo claro: fondo casi blanco con matiz cálido y superficies beige.
+  --paper: #fdfcf8;
+  --paper-soft: #f1e7d5;
+  --surface-card: #f9f2e4;
+  --surface-card-hover: #f5ecd9;
+  --card-border-hover: #cfbfa2;
+  --field-bg: #fffdf9;
+  --ink: #2b2119;
+  --muted: #6a5644;
+  --line: #ded0b8;
+  --accent: #96631f;
+  --gold: #c9a227;
+  --tint: rgba(74, 44, 23, 0.06);
+  --header-bg: rgba(249, 242, 228, 0.92);
+  --header-border: #ded0b8;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
   // Paleta de marca TheCoffeeTaster (puente café -> beige -> crema).
   // Seeds de _theme-colors.scss (regenerar con ng generate @angular/material:theme-color):
   // primary #4A2C17 (espresso), secondary #C9A227 (dorado),
@@ -48,17 +72,30 @@ html {
   --brand-ember: #c2410c;
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
+/* Modo oscuro espresso cálido. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #17110d;
+  --paper-soft: #211a14;
+  --surface-card: #241b15;
+  --surface-card-hover: #2d221a;
+  --card-border-hover: #5c4935;
+  --field-bg: #1c1510;
+  --ink: #f4ece1;
+  --muted: #b7a895;
+  --line: #3b2f25;
+  --accent: #e0b06a;
+  --gold: #d9b04a;
+  --tint: rgba(244, 236, 225, 0.08);
+  --header-bg: rgba(23, 17, 13, 0.92);
+  --header-border: #3b2f25;
+}
 
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+body {
+  // El esquema de color lo controla <html> con data-theme; el fondo y el texto
+  // se heredan de los tokens para evitar destellos al cambiar de tema.
+  background-color: var(--paper);
+  color: var(--ink);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.

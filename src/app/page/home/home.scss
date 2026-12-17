@@ -1,20 +1,6 @@
 @use '@angular/material' as mat;
 
 :host {
-  // Punto medio: la calidez de la paleta original en una base más editorial.
-  --paper: #f9f2e4;
-  --paper-soft: #f1e7d5;
-  --ink: #2b2119;
-  --muted: #6a5644;
-  --line: #ded0b8;
-  --accent: #96631f;
-  --gold: #c9a227;
-  --dark: #2e2118;
-  --dark-text: #f7f2e8;
-  --dark-gold: #d9b98a;
-  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
   display: block;
   min-height: 100vh;
   min-height: 100svh;
@@ -140,9 +126,9 @@ a:focus-visible {
   color: var(--paper);
 
   &:hover {
-    border-color: var(--brand-roast, #5a3a22);
-    background: var(--brand-roast, #5a3a22);
-    color: #fffaf2;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
   }
 }
 
@@ -233,14 +219,14 @@ a:focus-visible {
   padding: 1.4rem 1.4rem 1.55rem;
   border: 1px solid var(--line);
   border-radius: 12px !important;
-  background: rgba(255, 253, 247, 0.5);
+  background: var(--surface-card);
   box-shadow: none !important;
   transition:
     background 0.2s ease,
     border-color 0.2s ease;
 
   &:hover {
-    border-color: #cfbfa2;
+    border-color: var(--card-border-hover);
     background: rgba(201, 162, 39, 0.06);
   }
 
@@ -360,50 +346,21 @@ a:focus-visible {
   line-height: 1.45 !important;
 }
 
-/* ---------- A futuro (banda oscura) ---------- */
+/* ---------- A futuro (banda clara) ---------- */
 
-.section--dark {
-  border-top: 0;
-  background: var(--dark);
-  color: var(--dark-text);
-
-  .eyebrow {
-    color: var(--dark-gold);
-  }
-
-  .section-head h2 {
-    color: var(--dark-text);
-  }
-
-  .lead {
-    color: rgba(247, 242, 232, 0.68);
-
-    strong {
-      color: #fffaf2;
-    }
-  }
+.section--contrast {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 
   .card {
-    border-color: rgba(247, 242, 232, 0.18);
-    background: rgba(255, 248, 235, 0.035);
+    border-color: var(--line);
+    background: var(--surface-card);
 
     &:hover {
-      border-color: rgba(247, 242, 232, 0.34);
-      background: rgba(255, 248, 235, 0.07);
+      border-color: var(--card-border-hover);
+      background: var(--surface-card-hover);
     }
-
-    h3 {
-      color: var(--dark-text);
-    }
-
-    p {
-      color: rgba(247, 242, 232, 0.64);
-    }
-  }
-
-  .card-index,
-  .status {
-    color: var(--dark-gold);
   }
 }
 
