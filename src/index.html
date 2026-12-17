@@ -3,6 +3,21 @@
 
 <head>
   <meta charset="utf-8">
+  <script>
+    // Aplica el tema antes del primer pintado para evitar el destello claro
+    // cuando el usuario prefiere oscuro. Debe coincidir con ThemeService.
+    (function () {
+      try {
+        var stored = localStorage.getItem('thecoffeetaster-theme');
+        var theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   <title>TheCoffeeTaster — Descubre el café que realmente te gusta</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">

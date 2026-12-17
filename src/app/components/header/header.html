@@ -18,5 +18,15 @@
         </a>
       }
     </nav>
+
+    <button
+      class="theme-toggle"
+      type="button"
+      (click)="themeService.toggle()"
+      aria-label="Cambiar entre modo claro y oscuro"
+    >
+      <span class="material-icons icon-moon" aria-hidden="true">dark_mode</span>
+      <span class="material-icons icon-sun" aria-hidden="true">light_mode</span>
+    </button>
   </div>
 </mat-toolbar>

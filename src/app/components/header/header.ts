@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+
+import { ThemeService } from '../../services/theme.service';
 
 interface NavLink {
   label: string;
@@ -15,6 +17,8 @@ interface NavLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
+  protected readonly themeService = inject(ThemeService);
+
   protected readonly links: NavLink[] = [
     { label: 'Inicio', path: '/' },
     { label: 'Cafés', path: '/cafes' },
