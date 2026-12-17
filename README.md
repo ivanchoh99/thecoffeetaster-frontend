@@ -138,7 +138,7 @@ El build usa `outputMode: "static"` y prerenderiza las rutas declaradas en
 - `/`
 - `/cafes`
 - `/blog`
-- `/apoya`
+- `/support`
 - `/cafes/:slug` (un HTML por cada café del JSON)
 - `/blog/:slug` (un HTML por cada artículo con `.md`)
 
@@ -156,7 +156,7 @@ directorio como *build output directory*.
 
 ## Apoyo al proyecto (donaciones)
 
-La página `/apoya` permite recibir aportes voluntarios sin backend. Toda la
+La página `/support` permite recibir aportes voluntarios sin backend. Toda la
 configuración vive en `src/app/data/support.ts`:
 
 ```ts

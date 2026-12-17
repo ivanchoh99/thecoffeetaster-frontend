@@ -23,6 +23,6 @@ export class Header {
     { label: 'Inicio', path: '/' },
     { label: 'Cafés', path: '/cafes' },
     { label: 'Blog', path: '/blog' },
-    { label: 'Apoya', path: '/apoya' },
+    { label: 'Apoya', path: '/support' },
   ];
 }
