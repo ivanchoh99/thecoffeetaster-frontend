@@ -197,6 +197,137 @@
         </context-group>
         <note priority="1" from="description">Texto de copyright con año</note>
       </trans-unit>
+      <trans-unit id="3621366798306001622" datatype="html">
+        <source>Marcas y tostadores</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="533502261338983241" datatype="html">
+        <source>Quién lo tuesta, de dónde viene y su historia. Lo esencial para volver a comprar con criterio.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1744910774183866687" datatype="html">
+        <source>Cafés y variedades</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7518810817496254306" datatype="html">
+        <source>Origen, variedad, proceso y notas percibidas. Registro simple, sin jerga innecesaria.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4650276416580201751" datatype="html">
+        <source>Formas de preparación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2744623981532568052" datatype="html">
+        <source>Método, dosis, agua, molienda y tiempo. Parámetros mínimos para repetir una buena taza.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5121817673283828190" datatype="html">
+        <source>Registro para compartir</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8533223428057035731" datatype="html">
+        <source>Un formato claro que cualquiera puede replicar y compartir con otros que están empezando.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5759375778876953663" datatype="html">
+        <source>Catálogo interactivo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7207268809671754704" datatype="html">
+        <source>Explorador de marcas, bolsas, variedades y métodos con fichas claras y filtros pensados para principiantes.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2451872750973533014" datatype="html">
+        <source>Próximamente</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5591616487779333841" datatype="html">
+        <source>Bitácora técnica (Brew Logs)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3736080852811149977" datatype="html">
+        <source>Diario de cata con dosis, ratio, temperatura y tiempos, más rueda de sabores y notas personales.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6134623489863409402" datatype="html">
+        <source>Comunidad y recetas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6670024405071843737" datatype="html">
+        <source>Publica tu receta, comenta la de otros, marca “lo probé” y arma tu lista de cafés por probar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6983044540189371541" datatype="html">
+        <source>Progreso y niveles</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7576246051788877443" datatype="html">
+        <source>Niveles desde Aficionado hasta Master Brew, XP por registrar catas e insignias por métodos y orígenes.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
