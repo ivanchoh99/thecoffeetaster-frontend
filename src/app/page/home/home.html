@@ -2,24 +2,24 @@
 <main class="home-page">
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">Desde cero, taza a taza</p>
+    <p class="eyebrow" i18n="Eyebrow del hero">Desde cero, taza a taza</p>
     <div class="hero-grid">
-      <h1 id="hero-title">The Coffee<br />Taster</h1>
+      <h1 id="hero-title" i18n="Título principal del hero">The Coffee<br />Taster</h1>
       <div class="hero-aside">
-        <p class="subtitle">
+        <p class="subtitle" i18n="Subtítulo del hero">
           Descubre el café que realmente te gusta, sin complicaciones. Guías prácticas, reseñas honestas y todo lo que necesitas para disfrutar una taza perfecta en casa.
         </p>
-        <nav class="hero-actions" aria-label="Secciones principales">
+        <nav class="hero-actions" i18n-aria-label aria-label="Secciones principales">
           <a class="btn btn--solid" routerLink="/cafes">
-            Explorar cafés
+            <span i18n="Botón para explorar cafés">Explorar cafés</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a class="btn btn--ghost" routerLink="/blog">Leer el blog</a>
+          <a class="btn btn--ghost" routerLink="/blog" i18n="Botón para leer el blog">Leer el blog</a>
         </nav>
       </div>
     </div>
     <div class="hero-meta" aria-hidden="true">
-      <span>Guías y reseñas de café</span>
+      <span i18n="Metadato del hero">Guías y reseñas de café</span>
       <span>{{ currentYear }}</span>
     </div>
   </section>
@@ -28,12 +28,14 @@
   <section id="proposito" class="section" aria-labelledby="proposito-title">
     <div class="section-inner">
       <div class="section-head">
-        <p class="eyebrow">01 — Propósito inicial</p>
-        <h2 id="proposito-title">Registrar el café sin complicarlo</h2>
+        <p class="eyebrow" i18n="Eyebrow de la sección propósito">01 — Propósito inicial</p>
+        <h2 id="proposito-title" i18n="Título de la sección propósito">
+          Registrar el café sin complicarlo
+        </h2>
       </div>
 
       <div class="section-body">
-        <p class="lead">
+        <p class="lead" i18n="Descripción de la sección propósito">
           Esta página nace para llevar un registro claro de lo que pruebas
           y poder compartirlo. Nada de jerga intimidante: si cabe en una
           libreta, cabe aquí.
@@ -56,30 +58,32 @@
   <section id="quien-soy" class="section section--about" aria-labelledby="quien-soy-title">
     <div class="section-inner">
       <div class="section-head">
-        <p class="eyebrow">02 — Quién soy</p>
-        <h2 id="quien-soy-title">Hola, estoy aquí para ayudarte</h2>
+        <p class="eyebrow" i18n="Eyebrow de la sección quién soy">02 — Quién soy</p>
+        <h2 id="quien-soy-title" i18n="Título de la sección quién soy">
+          Hola, estoy aquí para ayudarte
+        </h2>
       </div>
 
       <div class="section-body about">
         <figure class="about-portrait">
-          <img class="monogram" src="ivan.webp" alt="Retrato de Iván Carvajal" width="80" height="80" />
+          <img class="monogram" src="ivan.webp" i18n-alt alt="Retrato de Iván Carvajal" width="80" height="80" />
           <figcaption>
             <strong>Iván Carvajal</strong>
-            <span>Apasionado del café</span>
+            <span i18n="Descripción del autor">Apasionado del café</span>
           </figcaption>
         </figure>
 
         <div class="about-body">
-          <p class="about-intro">
+          <p class="about-intro" i18n="Introducción del autor">
             Empecé con dudas como tú, pero tras eventos como ferias de café descubrí el verdadero y delicioso sabor del café y cómo debería saber en verdad.
           </p>
-          <p>
+          <p i18n="Párrafo sobre la misión del sitio">
             Hoy, este espacio es mi herramienta para <strong>ayudarte a ti a ahorrar tiempo, dinero y esfuerzo</strong>, para que descubras de la manera adecuada y correcta el mundo del café.
           </p>
-          <p>
+          <p i18n="Párrafo sobre Huila, Colombia">
             Soy de Huila, Colombia y conocer más de lo que produce mi región me ha enseñado a valorar cada taza. Por eso, aquí también quiero apoyar a los productores locales y darles visibilidad.
           </p>
-          <blockquote>
+          <blockquote i18n="Cita del autor">
             “Tu guía práctica para disfrutar una taza perfecta en casa.”
           </blockquote>
         </div>
@@ -91,12 +95,14 @@
   <section id="futuro" class="section section--contrast" aria-labelledby="futuro-title">
     <div class="section-inner">
       <div class="section-head">
-        <p class="eyebrow">03 — A futuro</p>
-        <h2 id="futuro-title">Hacia dónde va TheCoffeeTaster</h2>
+        <p class="eyebrow" i18n="Eyebrow de la sección futuro">03 — A futuro</p>
+        <h2 id="futuro-title" i18n="Título de la sección futuro">
+          Hacia dónde va TheCoffeeTaster
+        </h2>
       </div>
 
       <div class="section-body">
-        <p class="lead">
+        <p class="lead" i18n="Descripción de la sección futuro">
           Hoy es un blog para registrar y compartir. Mañana, una comunidad
           completa para aprender, sin perder la simplicidad del inicio.
         </p>
@@ -116,6 +122,8 @@
 
   <footer class="footer">
     <span class="footer-mark">TheCoffeeTaster</span>
-    <p>© {{ currentYear }} · Aprendiendo de café desde cero, una taza a la vez.</p>
+    <p i18n="Texto de copyright con año">
+      © {{ currentYear }} · Aprendiendo de café desde cero, una taza a la vez.
+    </p>
   </footer>
 </main>

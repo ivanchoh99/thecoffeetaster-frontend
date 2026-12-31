@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="6690056972812574109" datatype="html">
+        <source>TheCoffeeTaster — inicio</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2867163438113566372" datatype="html">
+        <source>Navegación principal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7581034411180077607" datatype="html">
+        <source>Cambiar entre modo claro y oscuro</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2978676742943110748" datatype="html">
+        <source>Desde cero, taza a taza</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+        <note priority="1" from="description">Eyebrow del hero</note>
+      </trans-unit>
+      <trans-unit id="1959179880179117167" datatype="html">
+        <source>The Coffee<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br /&gt;"/>Taster</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+        <note priority="1" from="description">Título principal del hero</note>
+      </trans-unit>
+      <trans-unit id="5443245641713408770" datatype="html">
+        <source> Descubre el café que realmente te gusta, sin complicaciones. Guías prácticas, reseñas honestas y todo lo que necesitas para disfrutar una taza perfecta en casa. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+        <note priority="1" from="description">Subtítulo del hero</note>
+      </trans-unit>
+      <trans-unit id="2591254024319856464" datatype="html">
+        <source>Secciones principales</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5706665178796091945" datatype="html">
+        <source>Explorar cafés</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <note priority="1" from="description">Botón para explorar cafés</note>
+      </trans-unit>
+      <trans-unit id="5745645948441056485" datatype="html">
+        <source>Leer el blog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">17,20</context>
+        </context-group>
+        <note priority="1" from="description">Botón para leer el blog</note>
+      </trans-unit>
+      <trans-unit id="1201677348371767197" datatype="html">
+        <source>Guías y reseñas de café</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+        <note priority="1" from="description">Metadato del hero</note>
+      </trans-unit>
+      <trans-unit id="79287223525918992" datatype="html">
+        <source>01 — Propósito inicial</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+        <note priority="1" from="description">Eyebrow de la sección propósito</note>
+      </trans-unit>
+      <trans-unit id="4142993431752771351" datatype="html">
+        <source> Registrar el café sin complicarlo </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">33,37</context>
+        </context-group>
+        <note priority="1" from="description">Título de la sección propósito</note>
+      </trans-unit>
+      <trans-unit id="3301521751255811992" datatype="html">
+        <source> Esta página nace para llevar un registro claro de lo que pruebas y poder compartirlo. Nada de jerga intimidante: si cabe en una libreta, cabe aquí. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">39,44</context>
+        </context-group>
+        <note priority="1" from="description">Descripción de la sección propósito</note>
+      </trans-unit>
+      <trans-unit id="604485672378562384" datatype="html">
+        <source>02 — Quién soy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+        <note priority="1" from="description">Eyebrow de la sección quién soy</note>
+      </trans-unit>
+      <trans-unit id="3469898298896064695" datatype="html">
+        <source> Hola, estoy aquí para ayudarte </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">63,67</context>
+        </context-group>
+        <note priority="1" from="description">Título de la sección quién soy</note>
+      </trans-unit>
+      <trans-unit id="5261407009510986752" datatype="html">
+        <source>Retrato de Iván Carvajal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6796885096730610145" datatype="html">
+        <source>Apasionado del café</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">72,74</context>
+        </context-group>
+        <note priority="1" from="description">Descripción del autor</note>
+      </trans-unit>
+      <trans-unit id="4301379932646633290" datatype="html">
+        <source> Empecé con dudas como tú, pero tras eventos como ferias de café descubrí el verdadero y delicioso sabor del café y cómo debería saber en verdad. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">78,80</context>
+        </context-group>
+        <note priority="1" from="description">Introducción del autor</note>
+      </trans-unit>
+      <trans-unit id="6863065313054090659" datatype="html">
+        <source> Hoy, este espacio es mi herramienta para <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>ayudarte a ti a ahorrar tiempo, dinero y esfuerzo<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, para que descubras de la manera adecuada y correcta el mundo del café. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">81,83</context>
+        </context-group>
+        <note priority="1" from="description">Párrafo sobre la misión del sitio</note>
+      </trans-unit>
+      <trans-unit id="1163432110159454644" datatype="html">
+        <source> Soy de Huila, Colombia y conocer más de lo que produce mi región me ha enseñado a valorar cada taza. Por eso, aquí también quiero apoyar a los productores locales y darles visibilidad. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">84,86</context>
+        </context-group>
+        <note priority="1" from="description">Párrafo sobre Huila, Colombia</note>
+      </trans-unit>
+      <trans-unit id="6790535949224735711" datatype="html">
+        <source> “Tu guía práctica para disfrutar una taza perfecta en casa.” </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">87,88</context>
+        </context-group>
+        <note priority="1" from="description">Cita del autor</note>
+      </trans-unit>
+      <trans-unit id="8224510058118804529" datatype="html">
+        <source>03 — A futuro</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">98,99</context>
+        </context-group>
+        <note priority="1" from="description">Eyebrow de la sección futuro</note>
+      </trans-unit>
+      <trans-unit id="8107093953051061237" datatype="html">
+        <source> Hacia dónde va TheCoffeeTaster </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">100,104</context>
+        </context-group>
+        <note priority="1" from="description">Título de la sección futuro</note>
+      </trans-unit>
+      <trans-unit id="6256436596364815611" datatype="html">
+        <source> Hoy es un blog para registrar y compartir. Mañana, una comunidad completa para aprender, sin perder la simplicidad del inicio. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">106,110</context>
+        </context-group>
+        <note priority="1" from="description">Descripción de la sección futuro</note>
+      </trans-unit>
+      <trans-unit id="8355456610408832898" datatype="html">
+        <source> © <x id="INTERPOLATION" equiv-text="{{ currentYear }}"/> · Aprendiendo de café desde cero, una taza a la vez. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.html</context>
+          <context context-type="linenumber">126,128</context>
+        </context-group>
+        <note priority="1" from="description">Texto de copyright con año</note>
+      </trans-unit>
+      <trans-unit id="3621366798306001622" datatype="html">
+        <source>Marcas y tostadores</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="533502261338983241" datatype="html">
+        <source>Quién lo tuesta, de dónde viene y su historia. Lo esencial para volver a comprar con criterio.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1744910774183866687" datatype="html">
+        <source>Cafés y variedades</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7518810817496254306" datatype="html">
+        <source>Origen, variedad, proceso y notas percibidas. Registro simple, sin jerga innecesaria.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4650276416580201751" datatype="html">
+        <source>Formas de preparación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2744623981532568052" datatype="html">
+        <source>Método, dosis, agua, molienda y tiempo. Parámetros mínimos para repetir una buena taza.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5121817673283828190" datatype="html">
+        <source>Registro para compartir</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8533223428057035731" datatype="html">
+        <source>Un formato claro que cualquiera puede replicar y compartir con otros que están empezando.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5759375778876953663" datatype="html">
+        <source>Catálogo interactivo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7207268809671754704" datatype="html">
+        <source>Explorador de marcas, bolsas, variedades y métodos con fichas claras y filtros pensados para principiantes.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2451872750973533014" datatype="html">
+        <source>Próximamente</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5591616487779333841" datatype="html">
+        <source>Bitácora técnica (Brew Logs)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3736080852811149977" datatype="html">
+        <source>Diario de cata con dosis, ratio, temperatura y tiempos, más rueda de sabores y notas personales.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6134623489863409402" datatype="html">
+        <source>Comunidad y recetas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6670024405071843737" datatype="html">
+        <source>Publica tu receta, comenta la de otros, marca “lo probé” y arma tu lista de cafés por probar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6983044540189371541" datatype="html">
+        <source>Progreso y niveles</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7576246051788877443" datatype="html">
+        <source>Niveles desde Aficionado hasta Master Brew, XP por registrar catas e insignias por métodos y orígenes.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/page/home/home.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,11 +1,11 @@
 <mat-toolbar class="site-header">
   <div class="header-inner">
-    <a class="brand" routerLink="/" aria-label="TheCoffeeTaster — inicio">
+    <a class="brand" routerLink="/" i18n-aria-label aria-label="TheCoffeeTaster — inicio">
       <span class="monogram" aria-hidden="true">CT</span>
       <span class="wordmark">TheCoffeeTaster</span>
     </a>
 
-    <nav class="site-nav" aria-label="Navegación principal">
+    <nav class="site-nav" i18n-aria-label aria-label="Navegación principal">
       @for (link of links; track link.path) {
         <a
           class="nav-link"
@@ -23,6 +23,7 @@
       class="theme-toggle"
       type="button"
       (click)="themeService.toggle()"
+      i18n-aria-label
       aria-label="Cambiar entre modo claro y oscuro"
     >
       <span class="material-icons icon-moon" aria-hidden="true">dark_mode</span>
